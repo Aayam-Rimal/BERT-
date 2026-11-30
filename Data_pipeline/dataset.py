@@ -42,9 +42,7 @@ class Dataset:
 
         src_id= self.tokenizer.encode(src).ids
 
-        input_ids= [self.cls_id] + src_id + [self.sep_id]
-
-        Mask_ids,label_ids= MLM(input_ids,self.mask_id,special_tokens_id=self.special_tokens_id,vocab=self.vocab_size)
+        Mask_ids,label_ids= MLM(src_id,self.mask_id,special_tokens_id=self.special_tokens_id,vocab=self.vocab_size)
 
         return Mask_ids,label_ids
 
