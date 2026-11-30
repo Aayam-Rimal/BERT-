@@ -36,7 +36,7 @@ class Transformer(nn.Module):
 
     def forward(self,src):
 
-        src= self.embedding(src,0)
+        src= self.embedding(src)
         src= self.dropout(src)
 
         enc_out= self.encoder(src)
