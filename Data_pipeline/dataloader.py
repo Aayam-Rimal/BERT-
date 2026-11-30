@@ -8,7 +8,7 @@ BASE_DIR = Path(__file__).resolve().parent
 tokenizer_file = BASE_DIR / "bert_tokenizer.json"
 
 
-def pad_sequence(seq,max_length=512,pad_id=-100):
+def pad_sequence(seq,max_length=512,pad_id=0):
 
     return seq + [pad_id] * (max_length-len(seq))
 
@@ -20,7 +20,7 @@ def collate(batch,max_length=512):
     label= [x[:max_length] for x in label]
 
     src= [pad_sequence(x,max_length) for x in src]
-    label= [pad_sequence(x,max_length) for x in label]
+    label= [pad_sequence(x,max_length,pad_id=-100) for x in label]
 
     return {
         "src": torch.tensor(src, dtype=torch.long),
