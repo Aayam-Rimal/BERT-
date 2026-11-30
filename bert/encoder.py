@@ -47,11 +47,11 @@ class encoder_block(nn.Module):
         self.ffn1= FFN(d_model,d_ff)
         self.ln1= LayerNorm(d_model,eps=1e-5)
         self.ln2= LayerNorm(d_model,eps=1e-5)
-        self.MHA= Attention(d_model, num_heads)
+        self.attention= Attention(d_model, num_heads)
 
     def forward(self, src):
 
-        z= self.MHA(src, mask=None)
+        z= self.attention(src, mask=None)
         z= self.dropout(z)
         residual1= z + src
 
@@ -63,4 +63,5 @@ class encoder_block(nn.Module):
         ln2= self.ln2(residual2)
 
         return ln2
+
     

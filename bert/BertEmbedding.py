@@ -32,15 +32,20 @@ class BertEmbedding(nn.Module):
             + segment_embeddings
         )
 
-        embeddings = self.layer_norm(embeddings)
+        embeddings = self.layernorm(embeddings)
         embeddings = self.dropout(embeddings)
 
         return embeddings
 
 
         
+if __name__=="__main__":
 
-
+    embedding= BertEmbedding(32000,768,512)
+    my_list = [[1, 2, 3]]
+    input_ids= torch.tensor(my_list)
+    output= embedding(input_ids)
+    print(output)
     
 
 
